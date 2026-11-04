@@ -84,13 +84,9 @@
   .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 28px 0 16px; }
   .hero p.sub { font-size: clamp(17px, 2.4vw, 21px); color: var(--text-soft); max-width: 660px; margin: 0 auto 28px; }
   .cta-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: #000; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 600;
-  }
-  @media (prefers-color-scheme: dark){ .badge { background: #fff; color: #000; } }
-  .badge small { display: block; font-size: 10px; font-weight: 500; opacity: .8; line-height: 1; }
-  .badge .big { font-size: 19px; line-height: 1.1; }
+  /* Apple's official badge artwork, served by Apple; don't restyle it */
+  .badge { display: inline-block; line-height: 0; }
+  .badge img { height: 56px; width: auto; }
   .free-note { color: var(--text-soft); font-size: 14px; margin-top: 14px; }
 
   /* Section scaffolding */
@@ -172,8 +168,7 @@
     <a class="navlink" href="#how">How it works</a>
     <a class="navlink" href="#pricing">Pricing</a>
     <a class="navlink" href="#faq">FAQ</a>
-    <!-- L6: replace # with the Mac App Store product URL -->
-    <a class="btn" href="#download">Download</a>
+    <a class="btn" href="https://apps.apple.com/app/spinsteady/id6792033424?mt=12">Download</a>
   </div>
 </header>
 
@@ -182,10 +177,11 @@
   <h1>Keep your external drives awake.</h1>
   <p class="sub">Your external hard drive spins down every few minutes, then stalls your Mac while it spins back up. SpinSteady keeps the drives you choose ready while you work, without keeping your Mac awake, and tells you if one slept anyway.</p>
   <div class="cta-row">
-    <!-- L6: replace href with the Mac App Store URL, or swap for Apple's official "Download on the Mac App Store" badge SVG -->
-    <a class="badge" id="download" href="#">
-      <span></span>
-      <span><small>Download on the</small><span class="big">Mac App Store</span></span>
+    <a class="badge" id="download" href="https://apps.apple.com/app/spinsteady/id6792033424?mt=12">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-mac-app-store/white/en-us?size=250x83">
+        <img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-mac-app-store/black/en-us?size=250x83" alt="Download on the Mac App Store">
+      </picture>
     </a>
   </div>
   <div class="free-note">Free for one drive · macOS 14 or later</div>
